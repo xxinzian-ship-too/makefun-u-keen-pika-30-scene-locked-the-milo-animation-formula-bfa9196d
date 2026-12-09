@@ -18,6 +18,7 @@ MARKERS = ()
 
 
 def main() -> int:
+    # Gate first, write second: a failing gate must never leave a partial file.
     text = TEXT
     if not text.strip():
         print("gate: text is empty or only whitespace", file=sys.stderr)
