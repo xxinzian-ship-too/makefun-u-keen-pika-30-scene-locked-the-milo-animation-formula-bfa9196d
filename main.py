@@ -54,7 +54,7 @@ def write_entry(text: str, out_dir: str) -> str:
         except OSError:
             pass
         raise
-    if target.read_text(encoding="utf-8", newline="\n") != payload:
+    if target.read_text(encoding="utf-8") != payload:
         print(f"error: wrote {target} but contents do not match", file=sys.stderr)
         raise OSError("verification mismatch")
     return str(target)
